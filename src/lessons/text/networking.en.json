@@ -1,0 +1,54 @@
+{
+  "title": "Container networking",
+  "body": "Containers talk to each other on a private network. See what it takes to let the outside world in.",
+  "notice": "Publish only what must be public. The database never needs a published port.",
+  "controls": {
+    "publish": {
+      "label": "Publish the port (-p 8080:80)"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "A private network",
+      "body": "Each container gets a private address on a virtual network inside the host. Nothing outside can see them yet.",
+      "changed": "Private addresses"
+    },
+    "inside": {
+      "short": "Inside",
+      "title": "Containers find each other by name",
+      "body": "The web container reaches the database using the name db. The network's built-in DNS turns it into the right address.",
+      "changed": "web → db: ok"
+    },
+    "outsideNo": {
+      "short": "Outside",
+      "title": "From outside: nothing",
+      "body": "A user tries host port 8080. No rule connects that port to a container, so the connection is refused.",
+      "changed": "Reachable: no"
+    },
+    "whyNo": {
+      "short": "Why",
+      "title": "Private by default",
+      "body": "That is a safe default: nothing is exposed until you say so. To serve users, the web port must be published.",
+      "changed": "Exposed: nothing"
+    },
+    "outsideYes": {
+      "short": "Publish",
+      "title": "Publish the port",
+      "body": "With -p 8080:80 the host forwards its port 8080 to port 80 inside the web container. The request gets through.",
+      "changed": "8080 → 80"
+    },
+    "replyYes": {
+      "short": "Reply",
+      "title": "The page comes back",
+      "body": "The web container answers and the reply travels back the same way.",
+      "changed": "Reachable: yes"
+    },
+    "whyYes": {
+      "short": "Why",
+      "title": "Expose the front door only",
+      "body": "Only the web port is published. The database stays on the private network, out of reach of the internet.",
+      "changed": "Database exposed: no"
+    }
+  }
+}

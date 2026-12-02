@@ -1,0 +1,75 @@
+{
+  "title": "Ship a service",
+  "body": "Run a service through a traffic spike, a memory leak and a new release. Pick replicas and safety features until it survives all three.",
+  "notice": "Each safety feature protects against one thing: replicas and autoscaling the spike, limits the leak, probes the rollout.",
+  "controls": {
+    "replicas": {
+      "label": "Replicas"
+    },
+    "probes": {
+      "label": "Health probes"
+    },
+    "limits": {
+      "label": "Memory limits"
+    },
+    "autoscale": {
+      "label": "Autoscaling"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Your service is running",
+      "body": "{{replicas}} replica(s) serve users. Now three things will go wrong.",
+      "changed": "Errors: 0%"
+    },
+    "spike": {
+      "short": "Spike",
+      "title": "A traffic spike",
+      "body": "Traffic jumps and needs 3 pods to cope. You have {{spikePods}}. Requests failing: {{spikeErr}}%.",
+      "changed": "Errors: {{spikeErr}}%"
+    },
+    "leakLimited": {
+      "short": "Leak",
+      "title": "A memory leak, contained",
+      "body": "One pod leaks memory. Its limit kills just that pod, which restarts. Requests affected: {{leakErr}}%, because the other pods carry on.",
+      "changed": "Errors: {{leakErr}}%"
+    },
+    "leakUnlimited": {
+      "short": "Leak",
+      "title": "A memory leak, uncontained",
+      "body": "With no memory limit the leaking pod eats the whole machine and takes every pod on it down.",
+      "changed": "Errors: {{leakErr}}%"
+    },
+    "deployProbes": {
+      "short": "Release",
+      "title": "A new release, rolled out safely",
+      "body": "Readiness probes keep traffic away from new pods until they are ready, so the rollout is invisible.",
+      "changed": "Errors: 0%"
+    },
+    "deployNoProbes": {
+      "short": "Release",
+      "title": "A new release, rolled out blindly",
+      "body": "Without probes, traffic reaches new pods before they can answer, and about {{deployErr}}% of requests fail during the rollout.",
+      "changed": "Errors: {{deployErr}}%"
+    },
+    "resultPerfect": {
+      "short": "Verdict",
+      "title": "Flawless",
+      "body": "The worst moment had no failed requests. All three problems were handled.",
+      "changed": "Worst moment: 0%"
+    },
+    "resultOk": {
+      "short": "Verdict",
+      "title": "Survivable",
+      "body": "At its worst {{worst}}% of requests failed. Bearable, but one safety feature is missing.",
+      "changed": "Worst moment: {{worst}}%"
+    },
+    "resultBad": {
+      "short": "Verdict",
+      "title": "An outage",
+      "body": "At its worst {{worst}}% of requests failed. Look at which step went red and add the feature that protects it.",
+      "changed": "Worst moment: {{worst}}%"
+    }
+  }
+}

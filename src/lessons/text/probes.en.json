@@ -1,0 +1,81 @@
+{
+  "title": "Health checks: readiness and liveness",
+  "body": "Kubernetes asks your app if it is ready and if it is alive. See what each check protects you from.",
+  "notice": "Readiness keeps traffic away from a pod that cannot serve it. Liveness restarts a pod that is stuck.",
+  "controls": {
+    "readiness": {
+      "label": "Readiness probe"
+    },
+    "liveness": {
+      "label": "Liveness probe"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "A new pod is starting",
+      "body": "Two pods are healthy. A third has just started and needs a few seconds to load its data.",
+      "changed": "Ready pods: 2"
+    },
+    "warmR": {
+      "short": "Warm-up",
+      "title": "Readiness holds the traffic back",
+      "body": "The readiness probe says not ready yet, so the Service sends this pod nothing until it passes.",
+      "changed": "Errors: 0%"
+    },
+    "warmNoR": {
+      "short": "Warm-up",
+      "title": "No probe: traffic arrives too early",
+      "body": "Without a readiness probe the pod gets requests the moment it starts, and a third of them fail while it warms up.",
+      "changed": "Errors: 33%"
+    },
+    "ready": {
+      "short": "Ready",
+      "title": "The pod is ready",
+      "body": "The probe passes and all three pods now share the traffic.",
+      "changed": "Ready pods: 3"
+    },
+    "hang": {
+      "short": "Hang",
+      "title": "One pod hangs",
+      "body": "A bug deadlocks the third pod: it is running but answers nothing.",
+      "changed": "Pod 3: hung"
+    },
+    "restart": {
+      "short": "Restart",
+      "title": "Liveness restarts it",
+      "body": "The liveness probe keeps failing, so Kubernetes restarts the container automatically.",
+      "changed": "Restarts: 1"
+    },
+    "recovered": {
+      "short": "Healthy",
+      "title": "Back to normal",
+      "body": "The restarted pod passes its probes and rejoins the rotation. Nobody had to intervene.",
+      "changed": "Ready pods: 3"
+    },
+    "removed": {
+      "short": "Removed",
+      "title": "Readiness removes it from rotation",
+      "body": "The readiness probe fails, so traffic stops going to the hung pod. Users are safe, but the pod stays broken.",
+      "changed": "Errors: 0%"
+    },
+    "stuck": {
+      "short": "Stuck",
+      "title": "Safe, but never repaired",
+      "body": "Without a liveness probe nothing restarts it. You are down a pod until a person notices.",
+      "changed": "Ready pods: 2"
+    },
+    "hurting": {
+      "short": "Errors",
+      "title": "Traffic keeps hitting the hung pod",
+      "body": "With no probes at all, a third of all requests go to a pod that never answers.",
+      "changed": "Errors: 33%"
+    },
+    "stuckBad": {
+      "short": "Blind",
+      "title": "Nobody knows",
+      "body": "Nothing detects the problem and nothing fixes it. Users see errors until someone investigates.",
+      "changed": "Errors: 33%"
+    }
+  }
+}

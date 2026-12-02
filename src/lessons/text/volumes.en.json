@@ -1,0 +1,60 @@
+{
+  "title": "Volumes: data that survives",
+  "body": "A container's own files vanish with it. Mount a volume and the data outlives the container.",
+  "notice": "Replace the container with the volume off and the data is gone. Turn it on and it is all still there.",
+  "controls": {
+    "volume": {
+      "label": "Use a volume"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "A container is running",
+      "body": "Version 1 of the app handles orders and needs to store them in a file called orders.db.",
+      "changed": "Container v1 running"
+    },
+    "writeVol": {
+      "short": "Write",
+      "title": "Write to the volume",
+      "body": "The folder is a mounted volume: storage managed outside the container. The data lands there.",
+      "changed": "Data in the volume"
+    },
+    "writeNoVol": {
+      "short": "Write",
+      "title": "Write inside the container",
+      "body": "With no volume the file lives in the container's own writable layer, which belongs to this one container.",
+      "changed": "Data in the container"
+    },
+    "remove": {
+      "short": "Remove",
+      "title": "The container is replaced",
+      "body": "A new version is released, so the old container is stopped and removed.",
+      "changed": "Old container removed"
+    },
+    "newOne": {
+      "short": "New",
+      "title": "A new container starts",
+      "body": "Version 2 starts from the new image, with a fresh, empty writable layer.",
+      "changed": "Container v2 running"
+    },
+    "readVol": {
+      "short": "Read",
+      "title": "The data is still there",
+      "body": "The same volume is mounted into the new container, so orders.db is exactly where it was.",
+      "changed": "Files kept: 1"
+    },
+    "readNoVol": {
+      "short": "Read",
+      "title": "The data is gone",
+      "body": "The file went away with the old container. The new one starts with no orders at all.",
+      "changed": "Files kept: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Keep state outside the container",
+      "body": "Treat containers as disposable and put anything you cannot lose on a volume or in a managed database.",
+      "changed": "Disposable containers, durable data"
+    }
+  }
+}

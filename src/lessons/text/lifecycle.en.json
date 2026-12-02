@@ -1,0 +1,54 @@
+{
+  "title": "From Dockerfile to running container",
+  "body": "Follow a container from build to running, and see what an image already on the server saves.",
+  "notice": "Containers are disposable: removing one costs nothing, because the image stays and a new one starts in a second.",
+  "controls": {
+    "pulled": {
+      "label": "Image already on the server"
+    }
+  },
+  "steps": {
+    "build": {
+      "short": "Build",
+      "title": "Build the image",
+      "body": "docker build reads the Dockerfile and produces an image: your app plus everything it needs, in one package.",
+      "changed": "Image built"
+    },
+    "push": {
+      "short": "Push",
+      "title": "Push it to a registry",
+      "body": "The image is uploaded to a registry, a shared store for images, so any server can fetch it.",
+      "changed": "Image in the registry"
+    },
+    "pull": {
+      "short": "Pull",
+      "title": "The server pulls it",
+      "body": "The server downloads the image's layers: about 77 MB, {{pull}} seconds here.",
+      "changed": "Pull: {{pull}} s"
+    },
+    "pullSkip": {
+      "short": "Skip",
+      "title": "Nothing to pull",
+      "body": "The server already has these layers from an earlier run, so it skips the download.",
+      "changed": "Pull: 0 s"
+    },
+    "run": {
+      "short": "Run",
+      "title": "Start a container",
+      "body": "docker run creates a container from the image: a normal process with its own isolated view of the system.",
+      "changed": "Starting…"
+    },
+    "live": {
+      "short": "Live",
+      "title": "It is running",
+      "body": "The container started in about {{start}} second and now serves requests.",
+      "changed": "Start: {{start}} s"
+    },
+    "replace": {
+      "short": "Replace",
+      "title": "Replace, don't repair",
+      "body": "To update, stop the old container and start a new one from the new image. The image already on the server makes that nearly instant.",
+      "changed": "Container removed"
+    }
+  }
+}

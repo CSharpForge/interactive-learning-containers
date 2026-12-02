@@ -1,0 +1,48 @@
+{
+  "title": "Isolation and limits",
+  "body": "Containers share one kernel but cannot see each other. Give each a memory limit and watch what a leak does.",
+  "notice": "Lower the limit below 400 MB and the leaking container is killed, while its neighbours never notice.",
+  "controls": {
+    "limit": {
+      "label": "Memory limit per container"
+    }
+  },
+  "steps": {
+    "share": {
+      "short": "Share",
+      "title": "Three containers, one host",
+      "body": "They run side by side on the same machine and kernel, but each only sees its own files, processes and network.",
+      "changed": "3 containers, 1 kernel"
+    },
+    "limits": {
+      "short": "Limits",
+      "title": "Each gets a memory limit",
+      "body": "The kernel enforces a limit of {{limit}} MB per container, using a feature called cgroups. Normal use here is {{others}} MB.",
+      "changed": "Limit: {{limit}} MB"
+    },
+    "leak": {
+      "short": "Leak",
+      "title": "One container starts leaking",
+      "body": "A bug makes container 2 grab more and more memory, heading for {{leak}} MB.",
+      "changed": "Memory climbing"
+    },
+    "killed": {
+      "short": "Killed",
+      "title": "The limit stops it",
+      "body": "At {{limit}} MB the kernel kills container 2 (out of memory). The other two never noticed.",
+      "changed": "Killed: 1, neighbours: 0"
+    },
+    "fits": {
+      "short": "Fits",
+      "title": "The limit is high enough",
+      "body": "The leak reaches {{leak}} MB and the limit is {{limit}} MB, so it survives. A leak is still a bug, but nothing was killed.",
+      "changed": "Killed: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Limits protect the neighbours",
+      "body": "Without a limit, one greedy container could use all the memory and take down every other container on the host. Always set limits.",
+      "changed": "Neighbours hurt: 0"
+    }
+  }
+}

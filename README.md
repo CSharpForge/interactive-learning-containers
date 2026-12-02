@@ -1,0 +1,35 @@
+# Containers, interactive
+
+Twelve short, visual lessons on containers and Kubernetes, in English and Arabic. Build image
+layers, run and isolate containers, then let Kubernetes place, heal, scale and protect them, and
+change a setting (memory limit, volume, replicas, CPU target, health probes...) to see what happens.
+
+Live: https://containers.visualizedalgorithms.org
+
+## Stack
+
+React, TypeScript and Vite. Hash routing, so the static build works on any host.
+Tests with Vitest, linting with ESLint, translations with i18next.
+Lessons are data: a story generator plus a text file per language (`src/lessons`).
+
+## Develop
+
+```bash
+npm install
+npm run dev        # local dev server
+npm run typecheck && npm run lint && npm test
+npm run build      # static site in dist/
+```
+
+## Docker
+
+```bash
+docker build -t interactive-learning-containers .
+docker run --rm -p 8080:80 interactive-learning-containers
+```
+
+## Notes
+
+The teaching approach (one topic per app, short step-by-step lessons with a visual that
+responds to you) is inspired by the interactive learning apps of
+[Dilum Sanjaya](https://dilum.dev). All lessons, diagrams and styling here are original.

@@ -1,0 +1,48 @@
+{
+  "title": "The scheduler",
+  "body": "Kubernetes decides which machine runs each pod. Choose the size of a pod and see how well it packs.",
+  "notice": "Big pods leave awkward gaps: with size 3, every node wastes a unit and half the pods cannot be placed.",
+  "controls": {
+    "size": {
+      "label": "Pod size (CPU units)"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Three nodes with room",
+      "body": "Each node has {{cap}} units of CPU. {{pods}} pods of size {{size}} are waiting to be placed.",
+      "changed": "3 nodes, {{cap}} units each"
+    },
+    "first": {
+      "short": "First",
+      "title": "The scheduler picks a node",
+      "body": "For every pod it looks for a node with enough free room and chooses the emptiest one, so the first three spread out.",
+      "changed": "Placed: 3"
+    },
+    "next": {
+      "short": "Next",
+      "title": "The rest go next",
+      "body": "The remaining pods go wherever they still fit.",
+      "changed": "Pods: {{pods}}"
+    },
+    "resultAll": {
+      "short": "Result",
+      "title": "Everything is placed",
+      "body": "{{pods}} pods of size {{size}} fit on the three nodes. Capacity is used well.",
+      "changed": "Pending: 0"
+    },
+    "resultPending": {
+      "short": "Result",
+      "title": "Some pods cannot be placed",
+      "body": "No node has {{size}} units free any more, so {{pending}} pods stay pending even though free space exists. It is split across the nodes.",
+      "changed": "Pending: {{pending}}"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Requests matter",
+      "body": "The scheduler plans with each pod's requested CPU and memory. Right-size them, or capacity is wasted and pods wait.",
+      "changed": "Pack well"
+    }
+  }
+}

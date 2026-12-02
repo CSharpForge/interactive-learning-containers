@@ -1,0 +1,51 @@
+{
+  "title": "Pods and desired state",
+  "body": "In Kubernetes you declare how many copies you want and a controller keeps reality matching it.",
+  "notice": "Crash a pod and a new one appears by itself: you never restart anything by hand.",
+  "controls": {
+    "replicas": {
+      "label": "Replicas wanted"
+    },
+    "crash": {
+      "label": "A pod crashes"
+    }
+  },
+  "steps": {
+    "declare": {
+      "short": "Declare",
+      "title": "You declare what you want",
+      "body": "You tell Kubernetes: I want {{replicas}} copies of this app. You describe the goal, not the steps.",
+      "changed": "Wanted: {{replicas}}"
+    },
+    "create": {
+      "short": "Create",
+      "title": "The controller creates pods",
+      "body": "A pod is the smallest unit Kubernetes runs, usually one container. The controller starts {{replicas}} of them.",
+      "changed": "Running: {{replicas}}"
+    },
+    "watch": {
+      "short": "Watch",
+      "title": "A controller keeps watching",
+      "body": "It compares what you want with what is running, all the time. Right now they match.",
+      "changed": "Running = wanted"
+    },
+    "crash": {
+      "short": "Crash",
+      "title": "A pod crashes",
+      "body": "One pod dies, perhaps from a bug or a failed machine. Fewer pods are running than you asked for.",
+      "changed": "Running: below wanted"
+    },
+    "heal": {
+      "short": "Heal",
+      "title": "It heals itself",
+      "body": "The controller notices the gap and starts a replacement. Reality matches the goal again within seconds.",
+      "changed": "Restarts: 1"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Declarative, not scripted",
+      "body": "You describe the end state and Kubernetes does the work, again and again, whenever things drift.",
+      "changed": "Self-healing"
+    }
+  }
+}

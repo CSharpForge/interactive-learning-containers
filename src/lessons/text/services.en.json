@@ -1,0 +1,54 @@
+{
+  "title": "Services: a stable address",
+  "body": "Pods come and go and their addresses change. See what happens when a client talks to a pod directly versus through a Service.",
+  "notice": "Turn the Service off and restart a pod: the client is left calling an address that no longer exists.",
+  "controls": {
+    "service": {
+      "label": "Call through a Service"
+    }
+  },
+  "steps": {
+    "pods": {
+      "short": "Pods",
+      "title": "Three pods, three addresses",
+      "body": "Each pod gets its own IP address, and it changes whenever the pod is replaced.",
+      "changed": "3 pods running"
+    },
+    "callSvc": {
+      "short": "Call",
+      "title": "Call the Service",
+      "body": "The client uses one stable name, shop. The Service keeps a live list of healthy pods and passes each request to one.",
+      "changed": "Calls working: 100%"
+    },
+    "callDirect": {
+      "short": "Call",
+      "title": "Call a pod directly",
+      "body": "The client has copied one pod's IP address, .12, into its settings. For now that works.",
+      "changed": "Calls working: 100%"
+    },
+    "restart": {
+      "short": "Restart",
+      "title": "A pod is replaced",
+      "body": "Pod 2 restarts, and its address changes from .12 to .21.",
+      "changed": "IP changes: 1"
+    },
+    "resultSvc": {
+      "short": "Result",
+      "title": "Nothing breaks",
+      "body": "The Service noticed the new pod and updated its list. The client keeps calling the same name and never sees the change.",
+      "changed": "Calls working: 100%"
+    },
+    "resultDirect": {
+      "short": "Result",
+      "title": "The client calls a ghost",
+      "body": "The address .12 belongs to nobody now, so the client's calls fail until someone updates its settings.",
+      "changed": "Calls working: 0%"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Names, not addresses",
+      "body": "Never hard-code a pod's address. A Service gives your app one name that stays put while pods churn behind it.",
+      "changed": "Stable address"
+    }
+  }
+}

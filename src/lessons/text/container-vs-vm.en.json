@@ -1,0 +1,70 @@
+{
+  "title": "Containers vs virtual machines",
+  "body": "Both isolate apps, but they stack differently. Build each one from the hardware up and compare what every app costs.",
+  "notice": "Every VM drags a whole guest operating system with it. Containers share the host's, which is why they start in a second.",
+  "controls": {
+    "mode": {
+      "label": "Isolation type",
+      "options": {
+        "container": "Container",
+        "vm": "Virtual machine"
+      }
+    }
+  },
+  "steps": {
+    "hardware": {
+      "short": "Hardware",
+      "title": "Start with the hardware",
+      "body": "A physical server provides CPU, memory and disk. Everything else is software layered on top.",
+      "changed": "Layer: hardware"
+    },
+    "hypervisor": {
+      "short": "Hypervisor",
+      "title": "A hypervisor shares the machine",
+      "body": "A hypervisor splits the hardware into pretend computers, called virtual machines.",
+      "changed": "Layer: hypervisor"
+    },
+    "guestOs": {
+      "short": "Guest OS",
+      "title": "Each VM brings a full operating system",
+      "body": "Every VM boots its own guest OS, about {{guest}} MB, even if the app is tiny.",
+      "changed": "+{{guest}} MB"
+    },
+    "appVm": {
+      "short": "App",
+      "title": "Then your app",
+      "body": "Your app ({{app}} MB) finally goes on top, so each copy weighs {{vmTotal}} MB. Starting it means booting a whole OS first: about {{vmStart}} seconds.",
+      "changed": "Size per app: {{vmTotal}} MB"
+    },
+    "compareVm": {
+      "short": "Density",
+      "title": "Few apps per server",
+      "body": "Because each VM carries its own OS, one server fits only about {{vmDensity}} of them before memory and disk run out.",
+      "changed": "Apps per server: {{vmDensity}}"
+    },
+    "hostOs": {
+      "short": "Host OS",
+      "title": "One host OS for everyone",
+      "body": "A single operating system runs on the hardware. Its kernel will be shared by every container.",
+      "changed": "Layer: host OS (shared)"
+    },
+    "runtime": {
+      "short": "Engine",
+      "title": "A container engine",
+      "body": "The engine uses kernel features to give each app its own view of the system, without a second OS.",
+      "changed": "Layer: container engine"
+    },
+    "appCt": {
+      "short": "App",
+      "title": "Then your app",
+      "body": "Your app ({{app}} MB) starts as a normal process in its own box. No OS to boot: about {{ctStart}} second.",
+      "changed": "Size per app: {{app}} MB"
+    },
+    "compareCt": {
+      "short": "Density",
+      "title": "Many apps per server",
+      "body": "Containers add almost nothing on top of the app, so one server fits around {{ctDensity}} of them.",
+      "changed": "Apps per server: {{ctDensity}}"
+    }
+  }
+}

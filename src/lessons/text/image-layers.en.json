@@ -1,0 +1,70 @@
+{
+  "title": "Image layers and the build cache",
+  "body": "An image is a stack of layers. See which layers a change forces you to rebuild, and which come free from the cache.",
+  "notice": "Layers below the change are reused. Put what changes rarely at the bottom and your code on top.",
+  "controls": {
+    "change": {
+      "label": "What did you edit?",
+      "options": {
+        "code": "Only my code",
+        "deps": "A dependency"
+      }
+    }
+  },
+  "steps": {
+    "base": {
+      "short": "Base",
+      "title": "Start from a base image",
+      "body": "Every image begins from a small base such as Alpine Linux. Fetching it takes about {{baseSecs}} seconds the first time.",
+      "changed": "Total: {{total}} s"
+    },
+    "runtime": {
+      "short": "Runtime",
+      "title": "Add the runtime",
+      "body": "The next layer installs the language runtime, about 40 MB, in {{runtimeSecs}} seconds.",
+      "changed": "Total: {{total}} s"
+    },
+    "deps": {
+      "short": "Deps",
+      "title": "Add the dependencies",
+      "body": "Libraries are the slowest layer: {{depsSecs}} seconds to download and install.",
+      "changed": "Total: {{total}} s"
+    },
+    "code": {
+      "short": "Code",
+      "title": "Add your code last",
+      "body": "Your application files are small and quick: {{codeSecs}} seconds. The first full build took {{total}} seconds.",
+      "changed": "Total: {{total}} s"
+    },
+    "editCode": {
+      "short": "Edit",
+      "title": "You edit one source file",
+      "body": "Only the top layer's content changed. Everything below it is exactly the same as last time.",
+      "changed": "Changed: your code"
+    },
+    "editDeps": {
+      "short": "Edit",
+      "title": "You add a dependency",
+      "body": "The dependency layer changed, so it and every layer above it are out of date. The layers below stay valid.",
+      "changed": "Changed: dependencies"
+    },
+    "rebuildCode": {
+      "short": "Rebuild",
+      "title": "Rebuild: 1 layer, {{secs}} s",
+      "body": "Docker reuses the three layers below from its cache and rebuilds only your code: {{secs}} seconds instead of {{total}}.",
+      "changed": "From cache: {{cachedPct}}%"
+    },
+    "rebuildDeps": {
+      "short": "Rebuild",
+      "title": "Rebuild: 2 layers, {{secs}} s",
+      "body": "Docker reuses the runtime and base from its cache but must redo the dependencies and then your code: {{secs}} seconds.",
+      "changed": "From cache: {{cachedPct}}%"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Order a Dockerfile by how often things change",
+      "body": "Slow, stable steps first and fast, changing steps last. A rebuild of {{secs}} seconds instead of {{total}} adds up across a team.",
+      "changed": "Rebuild: {{secs}} s"
+    }
+  }
+}

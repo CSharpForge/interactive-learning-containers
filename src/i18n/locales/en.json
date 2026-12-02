@@ -1,0 +1,231 @@
+{
+  "app": {
+    "title": "Containers",
+    "badge": "Interactive"
+  },
+  "nav": {
+    "lessons": "Lessons",
+    "close": "Close",
+    "done": "Completed",
+    "chapterLabel": "{{n}}. {{title}}",
+    "chapterNumber": "Chapter {{n}}",
+    "lessonOf": "Lesson {{n}} of {{total}}",
+    "overview": "Course overview",
+    "search": "Search lessons",
+    "noResults": "No lesson matches your search."
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "home": {
+    "eyebrow": "Interactive course",
+    "title": "How containers really work",
+    "sub": "Twelve short, visual lessons. Build images, run containers, then let Kubernetes look after them, and change a setting to see what happens.",
+    "start": "Start with lesson 1",
+    "continue": "Continue: {{title}}",
+    "progress": "{{done}} of {{total}} lessons completed",
+    "chapterProgress": "{{done}} of {{total}} done"
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "lesson": {
+    "minutes": "{{n}} min",
+    "level": "Beginner",
+    "steps": "{{n}} steps",
+    "notice": "Notice",
+    "notFound": "That lesson doesn't exist.",
+    "goHome": "Back to the course overview"
+  },
+  "controls": {
+    "play": "Play",
+    "pause": "Pause",
+    "reset": "Start over",
+    "back": "Back",
+    "next": "Next: {{title}}",
+    "nextLesson": "Next lesson: {{title}}",
+    "finished": "That's all for now",
+    "on": "On",
+    "off": "Off"
+  },
+  "stepper": {
+    "heading": "In this lesson",
+    "position": "Step {{n}} of {{total}}",
+    "whatChanged": "What changed",
+    "stepLabel": "Step {{n}}: {{title}}"
+  },
+  "scene": {
+    "route": "Isometric map of a path: each block is a machine or a container and a marker shows what is moving.",
+    "fleet": "Isometric map of one controller connected to several containers or machines, with lanes showing where requests go.",
+    "sequence": "Diagram of machines with arrows showing the messages they send each other.",
+    "stack": "Stack of slabs showing layers from the hardware up to your app.",
+    "chart": "Chart of response time against load."
+  },
+  "chart": {
+    "load": "Load (% of capacity)",
+    "latency": "Response time (ms)"
+  },
+  "metrics": {
+    "size": "Size per app",
+    "start": "Start time",
+    "density": "Apps per server",
+    "buildTime": "Build time",
+    "rebuilt": "Layers rebuilt",
+    "cached": "From cache",
+    "pull": "Pull",
+    "total": "Total",
+    "memory": "Memory used",
+    "limit": "Limit",
+    "killed": "Killed",
+    "neighbours": "Neighbours hurt",
+    "published": "Published ports",
+    "reachable": "Reachable",
+    "dbExposed": "Database exposed",
+    "files": "Files kept",
+    "safe": "Data safe",
+    "desired": "Wanted",
+    "running": "Running",
+    "restarts": "Restarts",
+    "success": "Calls working",
+    "ipChanges": "IP changes",
+    "stable": "Stable address",
+    "load": "Load",
+    "pods": "Pods",
+    "cpu": "CPU",
+    "placed": "Placed",
+    "pending": "Pending",
+    "used": "Cluster used",
+    "errors": "Errors",
+    "readyPods": "Ready pods",
+    "worst": "Worst moment"
+  },
+  "units": {
+    "none": "—",
+    "count": "{{n}}",
+    "s": "{{n}} s",
+    "ms": "{{n}} ms",
+    "min": "{{n}} min",
+    "h": "{{n}} h",
+    "pct": "{{n}}%",
+    "x": "{{n}}×",
+    "B": "{{n}} B",
+    "MB": "{{n}} MB",
+    "rps": "{{n}} req/s"
+  },
+  "legend": {
+    "running": "busy",
+    "ok": "ok",
+    "fail": "failing",
+    "skipped": "not yet"
+  },
+  "tags": {
+    "trigger": "Start",
+    "build": "Step",
+    "test": "Check",
+    "deploy": "Change",
+    "problem": "Problem",
+    "idea": "Idea",
+    "result": "Result"
+  },
+  "nodes": {
+    "app": "Your app",
+    "guest": "Guest OS",
+    "hyper": "Hypervisor",
+    "engine": "Engine",
+    "os": "Host OS",
+    "hw": "Hardware",
+    "code": "Your code",
+    "deps": "Dependencies",
+    "runtime": "Runtime",
+    "base": "Base image",
+    "dev": "Your laptop",
+    "registry": "Registry",
+    "host": "Server",
+    "ctr": "Container",
+    "c1": "Container 1",
+    "c2": "Container 2",
+    "c3": "Container 3",
+    "users": "Users",
+    "web": "Web container",
+    "db": "Database",
+    "ctr1": "Old container",
+    "ctr2": "New container",
+    "volume": "Volume",
+    "plane": "Control plane",
+    "pod1": "Pod 1",
+    "pod2": "Pod 2",
+    "pod3": "Pod 3",
+    "pod4": "Pod 4",
+    "svc": "Service",
+    "hpa": "Autoscaler",
+    "sched": "Scheduler",
+    "node1": "Node 1",
+    "node2": "Node 2",
+    "node3": "Node 3"
+  },
+  "chips": {
+    "mb": "{{n}} MB",
+    "shared": "shared",
+    "light": "light",
+    "mbSecs": "{{s}} s",
+    "rebuilt": "rebuilt",
+    "cached": "cached",
+    "hasImage": "image here",
+    "pulled": "pulled {{n}} MB",
+    "starting": "starting…",
+    "running": "running",
+    "removed": "removed",
+    "privateIp": "10.0.0.{{n}}",
+    "dbName": "db:5432",
+    "forward": "8080 → 80",
+    "noRule": "no port rule",
+    "private": "private",
+    "version": "v{{n}}",
+    "mounted": "mounted",
+    "inLayer": "in the container",
+    "sees": "sees data",
+    "empty": "empty",
+    "mem": "{{n}} MB",
+    "memLimit": "{{n}} / {{limit}} MB",
+    "killed": "killed (OOM)",
+    "sharedKernel": "shared kernel",
+    "want": "want {{n}}",
+    "notYet": "not yet",
+    "crashed": "crashed",
+    "newPod": "new pod",
+    "stableName": "shop (stable)",
+    "noService": "no Service",
+    "ip": ".{{n}}",
+    "cpu": "{{n}}% CPU",
+    "off": "off",
+    "target": "target {{n}}%",
+    "units": "{{n}} / {{cap}}",
+    "pending": "{{n}} pending",
+    "podSize": "pod size {{n}}",
+    "ready": "ready",
+    "notReady": "not ready",
+    "failing": "failing",
+    "hung": "hung",
+    "restarted": "restarted",
+    "stuckForever": "stays broken"
+  },
+  "chapters": {
+    "basics": {
+      "title": "Containers 101",
+      "blurb": "What a container is, how it differs from a virtual machine, and how images are built and shipped."
+    },
+    "running": {
+      "title": "Running containers",
+      "blurb": "How containers are isolated and limited, how they talk to each other, and where their data lives."
+    },
+    "kubernetes": {
+      "title": "Kubernetes basics",
+      "blurb": "Declare what you want and let Kubernetes keep it running, reachable and the right size."
+    },
+    "shipping": {
+      "title": "Shipping safely",
+      "blurb": "How pods are placed, how health checks protect users, and a sandbox to put it all together."
+    }
+  }
+}

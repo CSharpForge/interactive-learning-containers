@@ -1,0 +1,48 @@
+{
+  "title": "Autoscaling",
+  "body": "Traffic is spiky. Set a CPU target and watch the autoscaler add pods in a surge and remove them afterwards.",
+  "notice": "A lower target keeps more headroom but runs more pods, which costs more.",
+  "controls": {
+    "target": {
+      "label": "CPU target per pod"
+    }
+  },
+  "steps": {
+    "calm": {
+      "short": "Calm",
+      "title": "A calm period",
+      "body": "Load is low, so a few pods are enough. The autoscaler's goal is to keep each pod near {{target}}% CPU.",
+      "changed": "{{pods}} pod(s), {{cpu}}% CPU"
+    },
+    "surge": {
+      "short": "Surge",
+      "title": "Traffic surges",
+      "body": "Load jumps fourfold. With only the current pods, each one runs at {{cpu}}% CPU, far past what it can handle.",
+      "changed": "CPU: {{cpu}}%"
+    },
+    "scale": {
+      "short": "Scale",
+      "title": "The autoscaler adds pods",
+      "body": "It calculates how many pods bring the CPU back to the target and starts them: now {{pods}} pods at {{cpu}}% each.",
+      "changed": "Pods: {{pods}}"
+    },
+    "calmDown": {
+      "short": "Calm",
+      "title": "Traffic falls",
+      "body": "The surge is over, so the pods are mostly idle at {{cpu}}% CPU. The autoscaler waits a few minutes before acting, to avoid flapping.",
+      "changed": "CPU: {{cpu}}%"
+    },
+    "scaleIn": {
+      "short": "Scale in",
+      "title": "It scales back in",
+      "body": "Extra pods are removed so you stop paying for idle capacity. Back to {{pods}} pod(s).",
+      "changed": "Pods: {{pods}}"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Pay for what you use",
+      "body": "Autoscaling matches capacity to demand automatically: nobody wakes up at 3 am to add servers.",
+      "changed": "Capacity follows load"
+    }
+  }
+}
