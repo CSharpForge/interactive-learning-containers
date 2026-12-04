@@ -66,5 +66,23 @@
       "body": "Slow, stable steps first and fast, changing steps last. A rebuild of {{secs}} seconds instead of {{total}} adds up across a team.",
       "changed": "Rebuild: {{secs}} s"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Layers are read-only and shared",
+      "body": "Each Dockerfile instruction that changes the filesystem adds a layer. A running container adds a thin writable layer on top. Layers are shared between images, so two images with the same base store that base only once."
+    },
+    "b": {
+      "title": "Order is the lever",
+      "body": "Docker's guidance is to copy dependency manifests and install them first, then copy your source, so a code change does not invalidate the slow dependency layer. Multi-stage builds also keep build tools out of the final image."
+    }
+  },
+  "quiz": {
+    "q": "You change one source file. The Dockerfile copies the code last. Which layers are rebuilt?",
+    "a": "Only the code layer",
+    "b": "Every layer, from the base image up",
+    "c": "None, Docker never rebuilds",
+    "answer": "a",
+    "why": "Layers below the change come from the cache. Only the changed layer and anything after it are rebuilt, which is why the code goes last."
   }
 }

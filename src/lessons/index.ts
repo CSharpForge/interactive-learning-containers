@@ -3,6 +3,7 @@ import { containerVsVm, imageLayers, lifecycle } from './basics'
 import { autoscaling, pods, services } from './kubernetes'
 import { isolation, networking, volumes } from './running'
 import { probes, scheduler, shipIt } from './shipping'
+import { configSecrets, gracefulShutdown, ingress, rollingUpdate } from './more'
 
 export { TOPIC } from './topic'
 
@@ -11,6 +12,7 @@ export const chapters: Chapter[] = [
   { id: 'running', lessons: [isolation, networking, volumes] },
   { id: 'kubernetes', lessons: [pods, services, autoscaling] },
   { id: 'shipping', lessons: [scheduler, probes, shipIt] },
+  { id: 'more', lessons: [rollingUpdate, configSecrets, ingress, gracefulShutdown] },
 ]
 
 export interface NumberedLesson extends Lesson {

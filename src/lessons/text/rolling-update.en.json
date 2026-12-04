@@ -1,0 +1,91 @@
+{
+  "title": "Rolling updates and rollbacks",
+  "body": "Kubernetes replaces pods gradually, so a new version can arrive without downtime. Compare the strategies and see what a broken image does.",
+  "notice": "With a rolling update, a bad version stalls while the old pods keep serving. With Recreate, a bad version means a full outage.",
+  "controls": {
+    "strategy": {
+      "label": "Update strategy",
+      "options": {
+        "rolling": "Rolling update (default)",
+        "recreate": "Recreate"
+      }
+    },
+    "bad": {
+      "label": "The new version never becomes ready"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Three pods run version 1",
+      "body": "A Deployment keeps three pods of v1 serving traffic. You change the image to v2 and Kubernetes starts a rollout.",
+      "changed": "Ready pods: 3"
+    },
+    "surge": {
+      "short": "Surge",
+      "title": "Start one extra pod first",
+      "body": "A rolling update may add a surge pod beyond the three wanted. With the default 25% surge, 3 pods round up to 1 extra. The new pod must become ready before anything is removed.",
+      "changed": "Pods: 4 (1 starting)"
+    },
+    "half": {
+      "short": "Swap",
+      "title": "Swap one at a time",
+      "body": "Once the v2 pod is ready, an old pod is removed. With the default 25% max unavailable, 3 pods round down to 0 unavailable, so all three keep serving throughout.",
+      "changed": "Ready pods: 3 (1 on v2)"
+    },
+    "done": {
+      "short": "Done",
+      "title": "Every pod runs version 2",
+      "body": "All pods now run v2. With a rolling update capacity never dropped; with Recreate there was a gap while the new pods started.",
+      "changed": "On v2: 3 of 3"
+    },
+    "stuck": {
+      "short": "Stalled",
+      "title": "The new pod never becomes ready",
+      "body": "Its readiness probe keeps failing, so Kubernetes does not continue and does not remove the old pods. The rollout stalls, but v1 still serves everyone.",
+      "changed": "Errors: 0%"
+    },
+    "undo": {
+      "short": "Undo",
+      "title": "Roll back with one command",
+      "body": "kubectl rollout undo returns the Deployment to the previous revision (v1). In a rolling update the old pods never left, so users saw nothing; with Recreate they wait for new pods to start.",
+      "changed": "Back on v1"
+    },
+    "stop": {
+      "short": "Stop",
+      "title": "Recreate: stop everything first",
+      "body": "The Recreate strategy terminates all old pods before creating new ones. For a while no pod is running at all.",
+      "changed": "Ready pods: 0"
+    },
+    "broken": {
+      "short": "Outage",
+      "title": "New pods never become ready",
+      "body": "Every v2 pod fails its readiness check. Nothing is left from v1, so there is a full outage until someone rolls back.",
+      "changed": "Errors: 100%"
+    },
+    "starting": {
+      "short": "Start",
+      "title": "New pods start",
+      "body": "The v2 pods start from scratch. Until they are ready nothing serves traffic, and that gap is downtime.",
+      "changed": "Downtime until ready"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Two numbers control it",
+      "body": "A Deployment's rolling update is tuned by maxSurge and maxUnavailable, both 25% by default. Kubernetes rounds the surge up and the unavailable count down, which is why 3 pods get 1 extra and 0 unavailable."
+    },
+    "b": {
+      "title": "Probes make rollouts safe",
+      "body": "The rollout only moves on when new pods pass readiness checks. Without a readiness probe a broken pod counts as ready the moment it starts, and the bad version spreads."
+    }
+  },
+  "quiz": {
+    "q": "A Deployment of 3 pods does a default rolling update. Why does capacity never drop?",
+    "a": "It adds one surge pod and allows 0 unavailable (25% rounded down)",
+    "b": "It only updates at night",
+    "c": "It copies the old pods' memory",
+    "answer": "a",
+    "why": "The default allows 25% surge, rounded up to 1 pod, and 25% unavailable, rounded down to 0. A new pod must be ready before an old one goes."
+  }
+}

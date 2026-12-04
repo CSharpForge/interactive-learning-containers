@@ -17,7 +17,7 @@
     "inside": {
       "short": "Inside",
       "title": "Containers find each other by name",
-      "body": "The web container reaches the database using the name db. The network's built-in DNS turns it into the right address.",
+      "body": "The web container reaches the database using the name db. On a user-defined network, Docker's built-in DNS turns that name into the right address.",
       "changed": "web → db: ok"
     },
     "outsideNo": {
@@ -50,5 +50,23 @@
       "body": "Only the web port is published. The database stays on the private network, out of reach of the internet.",
       "changed": "Database exposed: no"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Default bridge versus your own network",
+      "body": "On Docker's default bridge network containers do not resolve each other by name. On a user-defined bridge network they do, through Docker's built-in DNS."
+    },
+    "b": {
+      "title": "Publishing reaches the outside world",
+      "body": "A published port becomes available not only to the host but to the outside world. Adding 127.0.0.1 (for example -p 127.0.0.1:8080:80) restricts it to the host itself."
+    }
+  },
+  "quiz": {
+    "q": "Which flag keeps a published port reachable only from the host machine itself?",
+    "a": "-p 8080:80",
+    "b": "-p 127.0.0.1:8080:80",
+    "c": "-p 80",
+    "answer": "b",
+    "why": "Binding the published port to 127.0.0.1 limits access to the host. Without an address, the port is open to the outside world."
   }
 }

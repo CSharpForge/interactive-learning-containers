@@ -77,5 +77,23 @@
       "body": "Nothing detects the problem and nothing fixes it. Users see errors until someone investigates.",
       "changed": "Errors: 33%"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Three kinds of probe",
+      "body": "A startup probe protects slow starters, a readiness probe decides whether a pod receives traffic, and a liveness probe decides whether the container should be restarted."
+    },
+    "b": {
+      "title": "Keep liveness simple",
+      "body": "Kubernetes warns that a liveness probe should not depend on other services. If it does, a database outage can restart every healthy pod at once."
+    }
+  },
+  "quiz": {
+    "q": "Which probe failing takes a pod out of the Service without restarting it?",
+    "a": "Readiness",
+    "b": "Liveness",
+    "c": "Neither",
+    "answer": "a",
+    "why": "A failed readiness probe only stops traffic. A failed liveness probe restarts the container."
   }
 }

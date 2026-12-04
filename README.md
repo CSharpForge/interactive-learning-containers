@@ -1,6 +1,6 @@
 # Containers, interactive
 
-Twelve short, visual lessons on containers and Kubernetes, in English and Arabic. Build image
+Sixteen short, visual lessons on containers and Kubernetes, in English and Arabic. Build image
 layers, run and isolate containers, then let Kubernetes place, heal, scale and protect them, and
 change a setting (memory limit, volume, replicas, CPU target, health probes...) to see what happens.
 

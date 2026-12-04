@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import i18n from '../i18n'
 import type { Lesson, Params, Step } from '../story/types'
 import { chapters, lessons } from './index'
+import { SOURCES } from './sources'
+import { INFLIGHT, NEEDS_S } from './more'
 
 function combos(l: Lesson): Params[] {
   let out: Params[] = [{ ...l.defaults }]
@@ -16,11 +18,11 @@ function combos(l: Lesson): Params[] {
 const has = (key: string) => i18n.exists(key, { lng: 'en' })
 
 describe('lesson registry', () => {
-  it('has unique ids, sequential numbers and 12 lessons in 4 chapters', () => {
+  it('has unique ids, sequential numbers and 16 lessons in 5 chapters', () => {
     expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length)
     expect(lessons.map((l) => l.number)).toEqual(lessons.map((_, i) => i + 1))
-    expect(lessons).toHaveLength(12)
-    expect(chapters).toHaveLength(4)
+    expect(lessons).toHaveLength(16)
+    expect(chapters).toHaveLength(5)
   })
 
   it('has English text for every chapter and lesson header', () => {
@@ -154,5 +156,63 @@ describe('what the lessons teach', () => {
     expect(story('ship-it', weak).at(-1)!.key).toBe('resultBad')
     expect(story('ship-it', { replicas: 2, probes: true, limits: true, autoscale: true }).at(-1)!.key).toBe('resultPerfect')
     expect(story('ship-it', { replicas: 3, probes: true, limits: true, autoscale: false }).at(-1)!.key).toBe('resultPerfect')
+  })
+})
+
+describe('lesson depth', () => {
+  it.each(lessons.map((l) => [l.id] as const))('%s has notes, a quiz and official sources', (id) => {
+    for (const lng of ['en', 'ar']) {
+      const deeper = i18n.getResource(lng, 'translation', `lessons.${id}.deeper`) as Record<string, { title: string; body: string }>
+      expect(Object.keys(deeper ?? {}).length, `${lng} deeper`).toBeGreaterThanOrEqual(2)
+      const quiz = i18n.getResource(lng, 'translation', `lessons.${id}.quiz`) as Record<string, string>
+      for (const f of ['q', 'a', 'b', 'c', 'answer', 'why']) expect(quiz?.[f]?.trim(), `${lng} quiz.${f}`).toBeTruthy()
+      expect(['a', 'b', 'c']).toContain(quiz.answer)
+    }
+    const en = i18n.getResource('en', 'translation', `lessons.${id}.quiz`) as Record<string, string>
+    const ar = i18n.getResource('ar', 'translation', `lessons.${id}.quiz`) as Record<string, string>
+    expect(ar.answer, 'same answer in every language').toBe(en.answer)
+    const sources = SOURCES[id] ?? []
+    expect(sources.length).toBeGreaterThanOrEqual(1)
+    for (const s of sources) expect(s.url).toMatch(/^https:\/\//)
+  })
+})
+
+
+
+
+describe('new lesson outcomes', () => {
+  const story = (id: string, p: Params) => lessons.find((l) => l.id === id)!.story(p)
+  const metric = (s: Step, id: string) => s.metrics.find((x) => x.id === id)!.n
+
+  it('a rolling update never drops to zero ready pods, Recreate does', () => {
+    const minReady = (strategy: string) => Math.min(...story('rolling-update', { strategy, bad: false }).map((s) => metric(s, 'readyPods') ?? 0))
+    expect(minReady('rolling')).toBeGreaterThanOrEqual(3)
+    expect(minReady('recreate')).toBe(0)
+  })
+
+  it('a broken new version only causes an outage with Recreate', () => {
+    const worst = (strategy: string) => Math.max(...story('rolling-update', { strategy, bad: true }).map((s) => metric(s, 'errors') ?? 0))
+    expect(worst('rolling')).toBe(0)
+    expect(worst('recreate')).toBe(100)
+  })
+
+  it('a baked-in secret needs a rebuild to rotate, an injected one does not', () => {
+    expect(metric(story('config-secrets', { baked: true }).at(-1)!, 'rebuilds')).toBe(1)
+    expect(metric(story('config-secrets', { baked: false }).at(-1)!, 'rebuilds')).toBe(0)
+    expect(story('config-secrets', { baked: false }).every((s) => metric(s, 'inImage') === 0)).toBe(true)
+  })
+
+  it('an unknown path gets a 404 and never reaches a Service', () => {
+    const last = story('ingress', { request: 'unknown' }).at(-1)!
+    expect(metric(last, 'httpStatus')).toBe(404)
+    expect(story('ingress', { request: 'api' }).at(-1)!.key).toBe('deliver')
+  })
+
+  it('requests are only dropped when the app ignores SIGTERM or the grace period is too short', () => {
+    const dropped = (handles: boolean, grace: number) => metric(story('graceful-shutdown', { handles, grace }).at(-1)!, 'droppedReqs')
+    expect(dropped(true, 30)).toBe(0)
+    expect(dropped(true, NEEDS_S)).toBe(0)
+    expect(dropped(true, 5)).toBeGreaterThan(0)
+    expect(dropped(false, 30)).toBe(INFLIGHT)
   })
 })

@@ -50,5 +50,23 @@
       "body": "Never hard-code a pod's address. A Service gives your app one name that stays put while pods churn behind it.",
       "changed": "Stable address"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Selectors and endpoints",
+      "body": "A Service chooses pods by label and tracks the ones that are ready. Only ready pods receive its traffic."
+    },
+    "b": {
+      "title": "Reached by name",
+      "body": "Inside the cluster you call a Service by DNS name such as shop. Its address stays the same while the pods behind it come and go."
+    }
+  },
+  "quiz": {
+    "q": "Why should a client call a Service by name instead of a pod's IP address?",
+    "a": "Names are always faster",
+    "b": "A pod's IP changes whenever the pod is replaced",
+    "c": "Pods do not have IP addresses",
+    "answer": "b",
+    "why": "Pods are disposable and each replacement gets a new address. The Service name stays valid."
   }
 }

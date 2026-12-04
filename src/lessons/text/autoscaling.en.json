@@ -44,5 +44,23 @@
       "body": "Autoscaling matches capacity to demand automatically: nobody wakes up at 3 am to add servers.",
       "changed": "Capacity follows load"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "The formula",
+      "body": "The Horizontal Pod Autoscaler computes desiredReplicas = ceil[currentReplicas × currentMetric ÷ desiredMetric]. With 2 pods at 90% CPU and a 60% target, that is ceil(2 × 1.5) = 3 pods."
+    },
+    "b": {
+      "title": "Scale-down is deliberately slow",
+      "body": "By default the downscale stabilisation window is 300 seconds, so a brief dip in traffic does not make the number of pods bounce up and down."
+    }
+  },
+  "quiz": {
+    "q": "2 pods run at 90% CPU and the target is 60%. How many pods does the autoscaler ask for?",
+    "a": "3",
+    "b": "2",
+    "c": "5",
+    "answer": "a",
+    "why": "2 × (90 ÷ 60) = 3, so three pods bring each one back toward the 60% target."
   }
 }

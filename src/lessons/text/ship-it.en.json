@@ -38,7 +38,7 @@
     "leakUnlimited": {
       "short": "Leak",
       "title": "A memory leak, uncontained",
-      "body": "With no memory limit the leaking pod eats the whole machine and takes every pod on it down.",
+      "body": "With no memory limit the leaking pod can eat the machine's memory. Under pressure the node starts killing or evicting other pods too, so one bug hurts several.",
       "changed": "Errors: {{leakErr}}%"
     },
     "deployProbes": {
@@ -71,5 +71,23 @@
       "body": "At its worst {{worst}}% of requests failed. Look at which step went red and add the feature that protects it.",
       "changed": "Worst moment: {{worst}}%"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Defence in depth",
+      "body": "Replicas and autoscaling absorb load, memory limits contain faults, probes protect rollouts, and a rolling update limits the blast radius of a bad release. None replaces the others."
+    },
+    "b": {
+      "title": "Rehearse the failures",
+      "body": "Load tests and failure drills show which protection is missing before real users find out. Try breaking one pod, then one node, and see what the service does."
+    }
+  },
+  "quiz": {
+    "q": "Which setting limits a memory leak to one pod instead of the whole machine?",
+    "a": "A memory limit on the container",
+    "b": "A readiness probe",
+    "c": "More replicas",
+    "answer": "a",
+    "why": "The limit makes the kernel kill only the leaking container. Replicas and probes help in other ways but do not stop the machine running out of memory."
   }
 }

@@ -44,5 +44,23 @@
       "body": "The scheduler plans with each pod's requested CPU and memory. Right-size them, or capacity is wasted and pods wait.",
       "changed": "Pack well"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Filter, then score",
+      "body": "The kube-scheduler first filters out nodes that cannot fit the pod, then scores the rest and picks the best one. The plan is based on the pod's resource requests, not its limits."
+    },
+    "b": {
+      "title": "Requests and limits differ",
+      "body": "A request is what the scheduler reserves for a pod. A limit is the cap enforced while it runs. Requests far above real use waste capacity, and requests that are too low risk crowded nodes."
+    }
+  },
+  "quiz": {
+    "q": "What does the scheduler use to decide if a pod fits on a node?",
+    "a": "The pod's CPU and memory requests",
+    "b": "The pod's name",
+    "c": "The container's limits only",
+    "answer": "a",
+    "why": "Scheduling is planned on requested resources. Limits are enforced later, while the container runs."
   }
 }

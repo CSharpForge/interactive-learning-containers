@@ -66,5 +66,23 @@
       "body": "Containers add almost nothing on top of the app, so one server fits around {{ctDensity}} of them.",
       "changed": "Apps per server: {{ctDensity}}"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Shared kernel, shared risk",
+      "body": "Containers share the host kernel, so their isolation rests on kernel features rather than separate virtual hardware. A VM has its own kernel, which gives stronger isolation. Sensitive workloads sometimes combine both, running containers inside VMs."
+    },
+    "b": {
+      "title": "Each has its place",
+      "body": "VMs can run different operating systems side by side. Containers need a compatible kernel, which is why Docker on a Mac or a Windows PC quietly runs a small Linux VM underneath."
+    }
+  },
+  "quiz": {
+    "q": "Why do containers usually start faster than virtual machines?",
+    "a": "They skip booting a guest operating system because they share the host kernel",
+    "b": "They use less electricity",
+    "c": "They are always smaller than 1 MB",
+    "answer": "a",
+    "why": "A container is a process on the host, so there is no second operating system to boot. A VM must boot its whole guest OS first."
   }
 }

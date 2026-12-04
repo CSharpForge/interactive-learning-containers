@@ -47,5 +47,23 @@
       "body": "You describe the end state and Kubernetes does the work, again and again, whenever things drift.",
       "changed": "Self-healing"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Deployments manage ReplicaSets",
+      "body": "In practice you create a Deployment, which manages a ReplicaSet, which keeps the right number of pods running. Pods are meant to be replaced, not repaired."
+    },
+    "b": {
+      "title": "A pod can hold several containers",
+      "body": "A pod is the smallest deployable unit. It usually runs one application container, sometimes with helpers (sidecars) that share its network and storage."
+    }
+  },
+  "quiz": {
+    "q": "A pod crashes. Who starts the replacement?",
+    "a": "You, by hand",
+    "b": "The controller, to match the desired state",
+    "c": "Nobody; you must redeploy",
+    "answer": "b",
+    "why": "The controller compares what is running with what you declared and creates a new pod to close the gap."
   }
 }

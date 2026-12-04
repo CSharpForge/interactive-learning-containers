@@ -56,5 +56,23 @@
       "body": "Treat containers as disposable and put anything you cannot lose on a volume or in a managed database.",
       "changed": "Disposable containers, durable data"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Volumes, bind mounts and tmpfs",
+      "body": "A named volume is managed by Docker and survives removing the container. A bind mount maps a folder from the host. A tmpfs mount lives in memory only and disappears with the container."
+    },
+    "b": {
+      "title": "In Kubernetes",
+      "body": "An emptyDir volume lives and dies with its pod, while a PersistentVolume outlives pods. A volume is not a backup, so databases still need regular backups."
+    }
+  },
+  "quiz": {
+    "q": "A container with no volume writes a file and is then replaced. Where is the file?",
+    "a": "Safe on the host",
+    "b": "Gone: it lived in the old container's writable layer",
+    "c": "Inside the new image",
+    "answer": "b",
+    "why": "Without a volume the file sits in the container's own writable layer, which is deleted with the container."
   }
 }

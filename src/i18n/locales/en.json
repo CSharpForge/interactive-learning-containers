@@ -20,7 +20,7 @@
   "home": {
     "eyebrow": "Interactive course",
     "title": "How containers really work",
-    "sub": "Twelve short, visual lessons. Build images, run containers, then let Kubernetes look after them, and change a setting to see what happens.",
+    "sub": "Sixteen short, visual lessons. Build images, run containers, then let Kubernetes look after them, and change a setting to see what happens.",
     "start": "Start with lesson 1",
     "continue": "Continue: {{title}}",
     "progress": "{{done}} of {{total}} lessons completed",
@@ -98,7 +98,14 @@
     "used": "Cluster used",
     "errors": "Errors",
     "readyPods": "Ready pods",
-    "worst": "Worst moment"
+    "worst": "Worst moment",
+    "requests": "Requests",
+    "httpStatus": "Status",
+    "inImage": "Secrets in the image",
+    "rebuilds": "Rebuilds to rotate",
+    "inFlight": "In flight",
+    "droppedReqs": "Requests dropped",
+    "seconds": "Time"
   },
   "units": {
     "none": "—",
@@ -162,7 +169,12 @@
     "sched": "Scheduler",
     "node1": "Node 1",
     "node2": "Node 2",
-    "node3": "Node 3"
+    "node3": "Node 3",
+    "kubelet": "Kubelet",
+    "ingress": "Ingress",
+    "shop": "shop Service",
+    "api": "api Service",
+    "blog": "blog Service"
   },
   "chips": {
     "mb": "{{n}} MB",
@@ -179,7 +191,7 @@
     "privateIp": "10.0.0.{{n}}",
     "dbName": "db:5432",
     "forward": "8080 → 80",
-    "noRule": "no port rule",
+    "noRule": "no rule",
     "private": "private",
     "version": "v{{n}}",
     "mounted": "mounted",
@@ -188,7 +200,7 @@
     "empty": "empty",
     "mem": "{{n}} MB",
     "memLimit": "{{n}} / {{limit}} MB",
-    "killed": "killed (OOM)",
+    "killed": "killed",
     "sharedKernel": "shared kernel",
     "want": "want {{n}}",
     "notYet": "not yet",
@@ -208,7 +220,29 @@
     "failing": "failing",
     "hung": "hung",
     "restarted": "restarted",
-    "stuckForever": "stays broken"
+    "stuckForever": "stays broken",
+    "rolloutStart": "3 × v1",
+    "surge": "+1 surge",
+    "stalled": "stalled",
+    "undone": "rolled back",
+    "rolling": "rolling",
+    "rolloutDone": "3 × v2",
+    "allStopped": "all stopped",
+    "outage": "outage",
+    "waiting": "waiting",
+    "secretInside": "password inside",
+    "noSecret": "no secret inside",
+    "readable": "readable",
+    "rebuildNeeded": "rebuild needed",
+    "injected": "injected at run time",
+    "route": "{{p}}",
+    "requestPath": "{{p}}",
+    "matched": "{{p}} ✓",
+    "inFlight": "{{n}} in flight",
+    "grace": "grace {{n}} s",
+    "draining": "draining",
+    "exited": "exited",
+    "ignoring": "ignoring it"
   },
   "chapters": {
     "basics": {
@@ -226,6 +260,21 @@
     "shipping": {
       "title": "Shipping safely",
       "blurb": "How pods are placed, how health checks protect users, and a sandbox to put it all together."
+    },
+    "more": {
+      "title": "Going further",
+      "blurb": "Roll out updates safely, keep secrets out of images, route traffic with an Ingress and shut pods down gracefully."
     }
+  },
+  "deeper": {
+    "heading": "Go deeper",
+    "sources": "Checked against",
+    "newTab": "opens in a new tab"
+  },
+  "quiz": {
+    "heading": "Check yourself",
+    "correct": "Correct!",
+    "wrong": "Not quite.",
+    "again": "Try again"
   }
 }

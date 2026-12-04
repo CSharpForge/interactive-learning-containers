@@ -1,0 +1,75 @@
+{
+  "title": "Graceful shutdown",
+  "body": "Stopping a pod should not cut requests in half. Choose whether the app handles SIGTERM and how long Kubernetes waits.",
+  "notice": "Two things must both be true: the app handles SIGTERM, and the grace period is long enough to finish its work.",
+  "controls": {
+    "handles": {
+      "label": "The app handles SIGTERM"
+    },
+    "grace": {
+      "label": "Grace period (seconds)"
+    }
+  },
+  "steps": {
+    "serving": {
+      "short": "Serving",
+      "title": "The pod is serving",
+      "body": "The container is handling {{inflight}} requests when Kubernetes decides to stop the pod, for example during a rollout.",
+      "changed": "In flight: {{inflight}}"
+    },
+    "terminate": {
+      "short": "SIGTERM",
+      "title": "Kubernetes sends SIGTERM",
+      "body": "The pod is marked Terminating and removed from Service endpoints, and SIGTERM asks the main process to stop. A grace period of {{grace}} seconds starts.",
+      "changed": "Grace period: {{grace}} s"
+    },
+    "drain": {
+      "short": "Drain",
+      "title": "The app drains",
+      "body": "The app stops taking new requests and finishes the ones in flight. That takes {{needs}} seconds, within the {{grace}} second grace period.",
+      "changed": "Dropped: 0"
+    },
+    "exitClean": {
+      "short": "Exit",
+      "title": "It exits cleanly",
+      "body": "It exits on its own after answering every request. Nobody noticed the shutdown.",
+      "changed": "Requests dropped: 0"
+    },
+    "drainShort": {
+      "short": "Drain",
+      "title": "The app starts to drain",
+      "body": "The app starts finishing its in-flight requests, but it needs {{needs}} seconds and the grace period is only {{grace}}.",
+      "changed": "Time left: {{grace}} s"
+    },
+    "ignores": {
+      "short": "Ignored",
+      "title": "The app ignores SIGTERM",
+      "body": "Nothing in the app handles SIGTERM, so it carries on as if nothing happened until the grace period runs out.",
+      "changed": "Still serving"
+    },
+    "killed": {
+      "short": "SIGKILL",
+      "title": "SIGKILL: forced stop",
+      "body": "After {{grace}} seconds Kubernetes sends SIGKILL, which cannot be caught. About {{dropped}} of {{inflight}} in-flight requests are cut off and fail.",
+      "changed": "Requests dropped: {{dropped}}"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "The default is 30 seconds",
+      "body": "A pod gets a grace period of 30 seconds by default (terminationGracePeriodSeconds). Set it to cover your slowest request, and make sure the app really receives SIGTERM, for example by running it directly as PID 1 rather than behind a shell script that does not forward signals."
+    },
+    "b": {
+      "title": "Endpoints removal races with SIGTERM",
+      "body": "Removing a pod from Service endpoints and sending SIGTERM happen at about the same time, so load balancers may keep sending a few requests. A short preStop delay is a common way to give them time to stop."
+    }
+  },
+  "quiz": {
+    "q": "The grace period ends while the app is still working. What does Kubernetes send?",
+    "a": "SIGTERM again",
+    "b": "SIGKILL, which stops the process immediately",
+    "c": "Nothing; it keeps waiting",
+    "answer": "b",
+    "why": "SIGKILL cannot be caught or ignored, so the work in progress is cut off."
+  }
+}

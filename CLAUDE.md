@@ -6,7 +6,7 @@ one topic, short visual lessons, original content). Only app-specific notes live
 - Topic: containers and Kubernetes basics. Live at https://containers.visualizedalgorithms.org. Route topic id: `containers`.
 - Accent color: teal (`--accent` in `src/styles/tokens.css`, light + dark values).
 - Languages: English (source) and Arabic (RTL). The Arabic should be reviewed by a native speaker.
-- 12 lessons in 4 chapters (see `src/lessons/index.ts`):
+- 16 lessons in 5 chapters (see `src/lessons/index.ts`):
   1. Containers 101: containers vs VMs (stack, mode select), image layers and the build cache (select), from Dockerfile to running container (toggle).
   2. Running containers: isolation and memory limits (slider), container networking (publish toggle), volumes (toggle).
   3. Kubernetes basics: pods and desired state (replicas + crash), services (toggle), autoscaling (CPU target slider).

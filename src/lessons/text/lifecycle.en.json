@@ -50,5 +50,23 @@
       "body": "To update, stop the old container and start a new one from the new image. The image already on the server makes that nearly instant.",
       "changed": "Container removed"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Tags move, digests do not",
+      "body": "A tag such as latest can point at different images over time. A digest (sha256:…) identifies exact content. Pinning a digest makes deployments reproducible."
+    },
+    "b": {
+      "title": "A container is its main process",
+      "body": "When a container's main process exits, the container stops. That is why one container usually runs one main job, and why logs go to standard output where the platform can collect them."
+    }
+  },
+  "quiz": {
+    "q": "How do you normally update a containerised app?",
+    "a": "Edit files inside the running container",
+    "b": "Start a new container from a new image and remove the old one",
+    "c": "Reboot the host",
+    "answer": "b",
+    "why": "Containers are disposable. The image is the unit of change, so you replace the container rather than repair it."
   }
 }

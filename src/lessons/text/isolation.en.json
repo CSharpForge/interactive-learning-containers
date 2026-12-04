@@ -41,8 +41,26 @@
     "why": {
       "short": "Why",
       "title": "Limits protect the neighbours",
-      "body": "Without a limit, one greedy container could use all the memory and take down every other container on the host. Always set limits.",
+      "body": "Without a limit, one greedy container could use up the host's memory and starve every other container. Set memory limits.",
       "changed": "Neighbours hurt: 0"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Namespaces and cgroups",
+      "body": "Namespaces give a container its own view of processes, network and mounts. Control groups (cgroups) limit and account for resources such as memory and CPU. Together they produce what we call a container."
+    },
+    "b": {
+      "title": "Memory and CPU limits behave differently",
+      "body": "Going over a memory limit gets the container killed by the kernel (out of memory). Going over a CPU limit only slows it down, which is called throttling."
+    }
+  },
+  "quiz": {
+    "q": "A container goes over its memory limit. What usually happens?",
+    "a": "It is slowed down",
+    "b": "The kernel kills it (out of memory)",
+    "c": "Nothing, limits are advisory",
+    "answer": "b",
+    "why": "Memory cannot be borrowed back like CPU time, so the kernel kills the process that crossed the limit."
   }
 }

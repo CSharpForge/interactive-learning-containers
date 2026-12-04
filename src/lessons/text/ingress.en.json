@@ -1,0 +1,65 @@
+{
+  "title": "Ingress: one door, many apps",
+  "body": "Several Services run inside the cluster. An Ingress gives them one public entrance and routes each request by its path.",
+  "notice": "Pick a path that no rule covers and the request never reaches an app: the entrance answers 404 by itself.",
+  "controls": {
+    "request": {
+      "label": "Request path",
+      "options": {
+        "shop": "/shop",
+        "api": "/api",
+        "unknown": "/nope"
+      }
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "One public entrance",
+      "body": "Several Services run inside the cluster. Rather than expose each one, an Ingress gives them a single entrance and a list of routing rules.",
+      "changed": "Published entry points: 1"
+    },
+    "arrive": {
+      "short": "Arrive",
+      "title": "A request arrives",
+      "body": "A user requests {{path}}. It reaches the ingress controller, the program that actually applies the rules.",
+      "changed": "Request: {{path}}"
+    },
+    "match": {
+      "short": "Match",
+      "title": "A rule matches",
+      "body": "The controller finds a rule that sends this path to a Service.",
+      "changed": "Rule matched"
+    },
+    "deliver": {
+      "short": "Deliver",
+      "title": "The Service answers",
+      "body": "The request is passed to the Service behind the rule, and its pods reply. One public address served several apps.",
+      "changed": "Status: 200"
+    },
+    "nomatch": {
+      "short": "No match",
+      "title": "No rule matches",
+      "body": "Nothing handles {{path}}, so the controller answers with its default backend: 404 Not Found. Nothing inside the cluster was reached.",
+      "changed": "Status: 404"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "A controller is required",
+      "body": "An Ingress is only a set of rules. An ingress controller, such as NGINX, Traefik or a cloud load balancer integration, has to be running for those rules to take effect."
+    },
+    "b": {
+      "title": "Gateway is the successor",
+      "body": "The Kubernetes documentation notes that the project recommends Gateway over Ingress. The Ingress API is frozen, meaning no new features, but it is not being removed."
+    }
+  },
+  "quiz": {
+    "q": "You create an Ingress resource but install no ingress controller. What happens?",
+    "a": "The rules work automatically",
+    "b": "Nothing: an Ingress needs a controller to act on it",
+    "c": "It turns into a LoadBalancer Service",
+    "answer": "b",
+    "why": "The Ingress object only describes routing. A controller must watch it and configure a proxy or load balancer, otherwise no traffic is routed."
+  }
+}
