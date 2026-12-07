@@ -4,7 +4,44 @@ Sixteen short, visual lessons on containers and Kubernetes, in English and Arabi
 layers, run and isolate containers, then let Kubernetes place, heal, scale and protect them, and
 change a setting (memory limit, volume, replicas, CPU target, health probes...) to see what happens.
 
-Live: https://containers.visualizedalgorithms.org
+**[Try it live →](https://containers.visualizedalgorithms.org)**
+
+![First lesson of Containers, interactive: an interactive diagram next to step-by-step notes](docs/screenshot-lesson.png)
+
+## What you'll learn
+
+**1. Containers 101**
+
+1. Containers vs virtual machines
+2. Image layers and the build cache
+3. From Dockerfile to running container
+
+**2. Running containers**
+
+4. Isolation and limits
+5. Container networking
+6. Volumes: data that survives
+
+**3. Kubernetes basics**
+
+7. Pods and desired state
+8. Services: a stable address
+9. Autoscaling
+
+**4. Shipping safely**
+
+10. The scheduler
+11. Health checks: readiness and liveness
+12. Ship a service
+
+**5. Going further**
+
+13. Rolling updates and rollbacks
+14. Config and secrets
+15. Ingress: one door, many apps
+16. Graceful shutdown
+
+![Course overview with all 16 lessons](docs/screenshot-overview.png)
 
 ## Stack
 
