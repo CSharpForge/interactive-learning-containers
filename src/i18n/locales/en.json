@@ -62,7 +62,8 @@
     "fleet": "Isometric map of one controller connected to several containers or machines, with lanes showing where requests go.",
     "sequence": "Diagram of machines with arrows showing the messages they send each other.",
     "stack": "Stack of slabs showing layers from the hardware up to your app.",
-    "chart": "Chart of response time against load."
+    "chart": "Chart of response time against load.",
+    "tree": "Outline of a tree of objects: each row is one object, indented under the one that contains it."
   },
   "chart": {
     "load": "Load (% of capacity)",
