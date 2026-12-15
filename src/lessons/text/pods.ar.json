@@ -49,6 +49,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "حلقات المطابقة",
+      "body": "يتدرج كتاب Kubernetes: Up and Running: الـ Pods (الفصل 5)، ثم ReplicaSets (الفصل 9) التي تشغّل حلقة مطابقة تقارن الـ Pods الموجودة بالعدد المطلوب وتصلح الفرق، ثم Deployments (الفصل 10) التي تدير ReplicaSets لطرح إصدارات جديدة."
+    },
     "a": {
       "title": "Deployment يدير ReplicaSet",
       "body": "عمليًا تنشئ Deployment، وهو يدير ReplicaSet الذي يُبقي العدد الصحيح من الـ pods قيد التشغيل. والـ pods مصمّمة لتُستبدل لا لتُصلَح."

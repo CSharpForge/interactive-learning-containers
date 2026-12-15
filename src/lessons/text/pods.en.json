@@ -49,6 +49,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Reconciliation loops",
+      "body": "Kubernetes: Up and Running builds up in order: pods (chapter 5), then ReplicaSets (chapter 9), which run a reconciliation loop comparing the pods that exist with the number wanted and fixing the difference, then Deployments (chapter 10), which manage ReplicaSets to roll out new versions."
+    },
     "a": {
       "title": "Deployments manage ReplicaSets",
       "body": "In practice you create a Deployment, which manages a ReplicaSet, which keeps the right number of pods running. Pods are meant to be replaced, not repaired."

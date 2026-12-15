@@ -46,6 +46,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "توسيع ReplicaSet",
+      "body": "يعرض كتاب Kubernetes: Up and Running (الفصل 9) ثلاث طرق لتوسيع ReplicaSet: أمرًا مباشرًا عبر kubectl scale، أو تصريحيًا بتغيير عدد النسخ في ملفه، أو تلقائيًا بمُوسِّع أفقي يراقب مقياسًا مثل المعالج."
+    },
     "a": {
       "title": "المعادلة",
       "body": "يحسب الـ Horizontal Pod Autoscaler: desiredReplicas = ceil[عدد النسخ الحالي × المقياس الحالي ÷ المقياس المطلوب]. مع 2 pods عند 90% معالج وهدف 60% تصبح النتيجة ceil(2 × 1.5) = 3 pods."

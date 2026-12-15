@@ -52,6 +52,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Service discovery",
+      "body": "Kubernetes: Up and Running (chapter 7) treats a Service as the answer to service discovery: a stable name in cluster DNS and a stable cluster IP in front of pods chosen by label. Its section on readiness checks explains why only pods that report ready are added to the Service."
+    },
     "a": {
       "title": "Selectors and endpoints",
       "body": "A Service chooses pods by label and tracks the ones that are ready. Only ready pods receive its traffic."

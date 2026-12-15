@@ -71,6 +71,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Slow down to stay healthy",
+      "body": "Kubernetes: Up and Running (chapter 10) compares the Recreate and RollingUpdate strategies, then shows how to slow a rollout down so the service stays healthy: wait until new pods are ready, and give up on a rollout that stops making progress."
+    },
     "a": {
       "title": "Two numbers control it",
       "body": "A Deployment's rolling update is tuned by maxSurge and maxUnavailable, both 25% by default. Kubernetes rounds the surge up and the unavailable count down, which is why 3 pods get 1 extra and 0 unavailable."

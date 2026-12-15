@@ -58,6 +58,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Data outside the container",
+      "body": "Docker Deep Dive (chapter 15) contrasts containers without volumes, whose writes vanish with them, with containers that keep data in volumes. Kubernetes: Up and Running covers volumes in pods (chapter 5) and, for databases, persistent volumes and StatefulSets (chapter 16)."
+    },
     "a": {
       "title": "Volumes, bind mounts and tmpfs",
       "body": "A named volume is managed by Docker and survives removing the container. A bind mount maps a folder from the host. A tmpfs mount lives in memory only and disappears with the container."

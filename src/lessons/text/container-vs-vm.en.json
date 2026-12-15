@@ -68,6 +68,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "How we got here",
+      "body": "Docker Deep Dive opens (chapter 1) with the history: one application per physical server, then virtual machines that each carry a whole operating system, then containers that share the host's kernel and start in seconds. Chapter 7 compares containers and VMs side by side."
+    },
     "a": {
       "title": "Shared kernel, shared risk",
       "body": "Containers share the host kernel, so their isolation rests on kernel features rather than separate virtual hardware. A VM has its own kernel, which gives stronger isolation. Sensitive workloads sometimes combine both, running containers inside VMs."

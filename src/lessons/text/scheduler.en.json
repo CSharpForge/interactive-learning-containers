@@ -46,6 +46,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Minimum and maximum",
+      "body": "Kubernetes: Up and Running (chapter 5) presents resource requests as the minimum a container needs, which is what the scheduler uses to place it, and limits as the cap on what it may use while it runs."
+    },
     "a": {
       "title": "Filter, then score",
       "body": "The kube-scheduler first filters out nodes that cannot fit the pod, then scores the rest and picks the best one. The plan is based on the pod's resource requests, not its limits."

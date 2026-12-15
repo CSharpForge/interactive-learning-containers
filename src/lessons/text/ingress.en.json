@@ -45,6 +45,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Spec versus controller",
+      "body": "Kubernetes: Up and Running (chapter 8) separates the Ingress spec, the rules you write, from the ingress controller that carries them out, installs one, and routes by hostname and by path. It ends with the future of Ingress."
+    },
     "a": {
       "title": "A controller is required",
       "body": "An Ingress is only a set of rules. An ingress controller, such as NGINX, Traefik or a cloud load balancer integration, has to be running for those rules to take effect."

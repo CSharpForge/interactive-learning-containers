@@ -52,6 +52,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Images, registries, containers",
+      "body": "Docker Deep Dive follows this whole path: pulling from registries, naming and tagging, and pulling by digest (chapter 6), then starting containers, how a container starts its app, and what happens when you kill its main process (chapter 7)."
+    },
     "a": {
       "title": "Tags move, digests do not",
       "body": "A tag such as latest can point at different images over time. A digest (sha256:…) identifies exact content. Pinning a digest makes deployments reproducible."

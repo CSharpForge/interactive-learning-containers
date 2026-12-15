@@ -55,6 +55,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "A polite stop, then a hard one",
+      "body": "Kubernetes: Up and Running (chapter 5, deleting a pod) explains that a deleted pod first enters a terminating state with a grace period, 30 seconds by default, to finish its work. Docker Deep Dive (chapter 7) shows the same idea in Docker: docker stop asks the main process to exit and only kills it if it does not."
+    },
     "a": {
       "title": "The default is 30 seconds",
       "body": "A pod gets a grace period of 30 seconds by default (terminationGracePeriodSeconds). Set it to cover your slowest request, and make sure the app really receives SIGTERM, for example by running it directly as PID 1 rather than behind a shell script that does not forward signals."

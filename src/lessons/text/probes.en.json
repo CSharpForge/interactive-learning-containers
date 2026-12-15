@@ -79,6 +79,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Health checks in the pod",
+      "body": "Kubernetes: Up and Running (chapter 5) adds health checks to the pod manifest: a liveness probe to restart a container that has stopped working, a readiness probe to keep traffic away until it can serve, and a startup probe for slow starters."
+    },
     "a": {
       "title": "Three kinds of probe",
       "body": "A startup probe protects slow starters, a readiness probe decides whether a pod receives traffic, and a liveness probe decides whether the container should be restarted."

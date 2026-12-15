@@ -46,6 +46,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Kernel features, not magic",
+      "body": "Docker Deep Dive (chapter 16, Docker security) starts from the Linux kernel: namespaces give each container its own view, control groups limit what it can use, and capabilities, mandatory access control and seccomp narrow what it may do. Kubernetes: Up and Running (chapter 2) shows the same limits from the command line."
+    },
     "a": {
       "title": "Namespaces and cgroups",
       "body": "Namespaces give a container its own view of processes, network and mounts. Control groups (cgroups) limit and account for resources such as memory and CPU. Together they produce what we call a container."

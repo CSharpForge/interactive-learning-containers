@@ -68,13 +68,17 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Deleted is not gone",
+      "body": "Docker Deep Dive explains images as stacks of read-only layers (chapter 6) and moves to production with multi-stage builds (chapter 8). Kubernetes: Up and Running (chapter 2, on optimising image sizes) warns that a file removed in a later layer still ships in the earlier one, so it still costs space and anyone can recover it."
+    },
     "a": {
       "title": "Layers are read-only and shared",
       "body": "Each Dockerfile instruction that changes the filesystem adds a layer. A running container adds a thin writable layer on top. Layers are shared between images, so two images with the same base store that base only once."
     },
     "b": {
       "title": "Order is the lever",
-      "body": "Docker's guidance is to copy dependency manifests and install them first, then copy your source, so a code change does not invalidate the slow dependency layer. Multi-stage builds also keep build tools out of the final image."
+      "body": "Copy the dependency manifests and install them first, then copy your source, so a code change does not invalidate the slow dependency layer. Multi-stage builds also keep build tools out of the final image."
     }
   },
   "quiz": {

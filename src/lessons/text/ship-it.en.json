@@ -73,6 +73,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Putting it all together",
+      "body": "Kubernetes: Up and Running ends its pods chapter (chapter 5) with one manifest that combines health checks, resource requests and limits, and volumes. Chapter 10 then wraps pods in a Deployment that rolls out new versions safely."
+    },
     "a": {
       "title": "Defence in depth",
       "body": "Replicas and autoscaling absorb load, memory limits contain faults, probes protect rollouts, and a rolling update limits the blast radius of a bad release. None replaces the others."

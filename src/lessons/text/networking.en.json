@@ -52,6 +52,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "One host, one bridge",
+      "body": "Docker Deep Dive (chapter 13) covers single-host bridge networks, where containers on the same host talk through a virtual switch, and external access through port mappings, which is how traffic from outside the host reaches a container."
+    },
     "a": {
       "title": "Default bridge versus your own network",
       "body": "On Docker's default bridge network containers do not resolve each other by name. On a user-defined bridge network they do, through Docker's built-in DNS."

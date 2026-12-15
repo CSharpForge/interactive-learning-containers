@@ -46,6 +46,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Scaling a ReplicaSet",
+      "body": "Kubernetes: Up and Running (chapter 9) shows three ways to scale a ReplicaSet: imperatively with kubectl scale, declaratively by changing the replica count in its file, and automatically with a horizontal pod autoscaler that watches a metric such as CPU."
+    },
     "a": {
       "title": "The formula",
       "body": "The Horizontal Pod Autoscaler computes desiredReplicas = ceil[currentReplicas × currentMetric ÷ desiredMetric]. With 2 pods at 90% CPU and a 60% target, that is ceil(2 × 1.5) = 3 pods."
