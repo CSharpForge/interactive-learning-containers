@@ -16,7 +16,7 @@ one topic, short visual lessons, original content). Only app-specific notes live
   add `lessons/text/<id>.en.json` and `.ar.json`. `npm test` tells you exactly which keys are missing.
 - Lint is ESLint on purpose: `oxlint` crashes on CPUs without AVX2. TypeScript is pinned to 6.0.x
   because typescript-eslint does not support 7 yet.
-- Deploy: see the runbook in `../CLAUDE.md` (container `ila-containers` on 192.168.0.200 behind NPM).
+- Deploy: `./deploy.sh` (CI builds the image, the shared script in CSharpForge/app-deploy runs container `ila-containers` on 192.168.0.200 behind NPM; `--rollback`, `--status`). Runbook: `../CLAUDE.md`.
 
 ## Books
 Lessons are based on: Kubernetes: Up and Running, 3rd edition; Docker Deep Dive, 2025 edition. See `src/lessons/sources.ts` and the parent CLAUDE.md, "Books first".
